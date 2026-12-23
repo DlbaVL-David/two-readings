@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.v5 binary
+evidence/** -text
+source/** text eol=lf

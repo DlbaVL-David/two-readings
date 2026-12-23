@@ -1,0 +1,395 @@
+{
+  "format": "two-readings/1",
+  "offsets": "UTF-16 [start,end)",
+  "pin": {
+    "sha256": "dffefe230ab02379f453be5f92f6ee2def9c17935f7c7c86ee1c9b15b25aac3a",
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "sourceDigest": "1f62ce2dbe7fc49f17a63fa3c3652c6de85cacbe22b1c8608e97137dae3c6e7a",
+    "bytes": 11801,
+    "chunks": 8
+  },
+  "text": "小满那天，雨落在南街。\n巷口挂着南街照相馆的招牌。\n小满从柜台后探出头，叫我进来。\n暗房的红灯还亮着。\n路口的红灯变成了绿灯。\n她望着墙上那台旧相机。\n我把随身带来的旧相机递给师傅。\n窗外的红灯灭了。\n到了明年小满，我们再见。",
+  "references": [
+    {
+      "id": "season",
+      "term": "小满",
+      "english": "Grain Buds",
+      "query": "calendar",
+      "source": "source/solar-term/SKILL.md",
+      "sourceSha256": "465c2dc49762d918ca093bc861ef2eb3958d2fc6acac0c06ed9a18d1240e3d54",
+      "objectId": "sha256-2beb4def12b2317d19f9be4c8cec9226fbeecd2ab4090dbad3fc1c3816a2ba39",
+      "receiptId": "qr_c86717e18cad48fa9775e98d",
+      "planRoot": "sha256-416c38cd5062f365be914db59d64c86c2e33c3326b4b926eca40f90092c50c8f",
+      "resultRoot": "sha256-0c5126bc5dc343c5150b223553559db520262553f087fbece68b29f61cd1affb",
+      "bundle": "receipts/season.json",
+      "citation": "cite/season.txt",
+      "verification": "verify/season.txt"
+    },
+    {
+      "id": "name",
+      "term": "小满",
+      "english": "Xiaoman",
+      "query": "shopkeeper",
+      "source": "source/given-name/SKILL.md",
+      "sourceSha256": "1832f4a72980b8a637183d5a15b22aa9edf7c65bb614e3245da06ddc2393140b",
+      "objectId": "sha256-ee19db8665d06248f259d7094f4d2fc949ffc404d76458b9b040f50bd75a8e74",
+      "receiptId": "qr_1005c0fbf3d4437296b88096",
+      "planRoot": "sha256-72e4f61b95d4465fb33d79165cb00bcf481a08b5a9429d33394ea9ebf1fb43a3",
+      "resultRoot": "sha256-959fd698f0a26a3fa1ceac8fab83d7aeaa87f3125fee0eec3564a5141aacd8a3",
+      "bundle": "receipts/name.json",
+      "citation": "cite/name.txt",
+      "verification": "verify/name.txt"
+    },
+    {
+      "id": "lamp",
+      "term": "红灯",
+      "english": "safelight",
+      "query": "safelight",
+      "source": "source/darkroom-lamp/SKILL.md",
+      "sourceSha256": "26d9beae117e5a8169850ee8a8e2e969107f4a01f9c827a43da3444b84196f44",
+      "objectId": "sha256-6c377dd234b0a4dd455ca557f0a53181f5cce77bf69d5e0e59e3def507acfb50",
+      "receiptId": "qr_01838bd44fa247f78ce79f3d",
+      "planRoot": "sha256-9c1b3bb85d290118f1119938813cf447b02bcb16701307bbd7ce8549469ab032",
+      "resultRoot": "sha256-ffaebf2d8c2bdc14346aee96c9b8f78abb0a7ac913499bc2d7d751a3fb369135",
+      "bundle": "receipts/lamp.json",
+      "citation": "cite/lamp.txt",
+      "verification": "verify/lamp.txt"
+    },
+    {
+      "id": "street",
+      "term": "红灯",
+      "english": "red light",
+      "query": "crosswalk",
+      "source": "source/traffic-signal/SKILL.md",
+      "sourceSha256": "ae6a710fee8f609557a84548989c0a31dca80068edc10f79bbcba321086a211f",
+      "objectId": "sha256-4811baf3213aadb1b7cfc7eea3102630be21d2effe9e151b58bb79c30b3eaf5c",
+      "receiptId": "qr_394d85bbe6e54209b644548c",
+      "planRoot": "sha256-fe8c15b30ab2ff6d033102096ea496a6c0608da46cfcf6dc6bf4f2f02332b4b6",
+      "resultRoot": "sha256-83c951731f717b131868cfa482b01407ca5c1e7b9b64eefda67261ea6ec890d8",
+      "bundle": "receipts/street.json",
+      "citation": "cite/street.txt",
+      "verification": "verify/street.txt"
+    },
+    {
+      "id": "camera",
+      "term": "旧相机",
+      "english": "rangefinder",
+      "query": "rangefinder",
+      "source": "source/visitor-camera/SKILL.md",
+      "sourceSha256": "2bd3766be2aefc528500cb4cce8c07da6d7b59d378ee12007d58d09134d1b470",
+      "objectId": "sha256-7431689a7590ba414df3474f2fff7c9eae9239a47fde8f5ab2efc48cbe64153c",
+      "receiptId": "qr_b7a4cb6389644d768ce94f9e",
+      "planRoot": "sha256-f14b275d2aae45c9a46afc30ba94639857ece629f8be967e99414530fbc7c302",
+      "resultRoot": "sha256-470f745b825135967c40f9bb80dfbe984e7720fa82ae6269bef0f7060e965ad5",
+      "bundle": "receipts/camera.json",
+      "citation": "cite/camera.txt",
+      "verification": "verify/camera.txt"
+    },
+    {
+      "id": "wall",
+      "term": "旧相机",
+      "english": "old camera",
+      "query": "heirloom",
+      "source": "source/wall-camera/SKILL.md",
+      "sourceSha256": "1cd91b08f60712ff97c453c7025bcdc2dd35b0f9c2157422a79ca14647bed63c",
+      "objectId": "sha256-05cbb7b9bd5f3fcd1c20ad109e48f94e25c8176f149dd44a87380f978f1496e0",
+      "receiptId": "qr_6407bb9938d5423fb996c920",
+      "planRoot": "sha256-87cf3f927f79368bf75e248c15e2461fb30f3e42230a49d8402a6c7c2d27cdf3",
+      "resultRoot": "sha256-f542e7876a01193f1b0039ff607cf5b83113e5d3a97895bb386aa9a0d14b7a7c",
+      "bundle": "receipts/wall.json",
+      "citation": "cite/wall.txt",
+      "verification": "verify/wall.txt"
+    },
+    {
+      "id": "studio",
+      "term": "南街",
+      "english": "Nanjie",
+      "query": "storefront",
+      "source": "source/studio-brand/SKILL.md",
+      "sourceSha256": "8fd8331a82a0f4c2f1202ddc46c22e8ce15189eeaa4462fde8ae86ff29626776",
+      "objectId": "sha256-effc7ca5e02d6e066c2bf3d77d1e7d7a0fe683a086229c057aef98228aec2025",
+      "receiptId": "qr_fcecb8bc87694b00a5504376",
+      "planRoot": "sha256-86207e01de20136efaed545559b0ab7cf62554597496daabc9f230d81a1f9263",
+      "resultRoot": "sha256-084242e80e22f47a0b84342635ecbed11acc328cafa51f354fbbe02d3197ddff",
+      "bundle": "receipts/studio.json",
+      "citation": "cite/studio.txt",
+      "verification": "verify/studio.txt"
+    },
+    {
+      "id": "road",
+      "term": "南街",
+      "english": "South Street",
+      "query": "itinerary",
+      "source": "source/road-name/SKILL.md",
+      "sourceSha256": "a214561c6b7a5a85f09792067073724faebfd9377e17c509a91637c6d3c75589",
+      "objectId": "sha256-d8e593e2f6202e57e9f5d630abf7f8ed01c0ee64acff8c0c87e94905718f0848",
+      "receiptId": "qr_77972818f8ae4e2696fa12c1",
+      "planRoot": "sha256-5b26bb7818a93880772bbd3413b6d3bca928135f4a2b1dbeeba8aae0d67780df",
+      "resultRoot": "sha256-a7ac917fc071dd9d97e321dcba96881ac67db3d16a3bc316d0656e5cebd672a4",
+      "bundle": "receipts/road.json",
+      "citation": "cite/road.txt",
+      "verification": "verify/road.txt"
+    }
+  ],
+  "rows": [
+    {
+      "line": 1,
+      "term": "小满",
+      "start": 0,
+      "end": 2,
+      "clauseStart": 0,
+      "clause": "小满那天",
+      "why": "one",
+      "suggestion": "season",
+      "candidates": [
+        {
+          "id": "season",
+          "signals": [
+            "那天"
+          ]
+        },
+        {
+          "id": "name",
+          "signals": []
+        }
+      ],
+      "decision": "season",
+      "note": "",
+      "english": "Grain Buds",
+      "receiptId": "qr_c86717e18cad48fa9775e98d"
+    },
+    {
+      "line": 1,
+      "term": "南街",
+      "start": 8,
+      "end": 10,
+      "clauseStart": 5,
+      "clause": "雨落在南街",
+      "why": "one",
+      "suggestion": "road",
+      "candidates": [
+        {
+          "id": "studio",
+          "signals": []
+        },
+        {
+          "id": "road",
+          "signals": [
+            "雨落"
+          ]
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 2,
+      "term": "南街",
+      "start": 16,
+      "end": 18,
+      "clauseStart": 12,
+      "clause": "巷口挂着南街照相馆的招牌",
+      "why": "one",
+      "suggestion": "studio",
+      "candidates": [
+        {
+          "id": "studio",
+          "signals": [
+            "南街照相馆"
+          ]
+        },
+        {
+          "id": "road",
+          "signals": []
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 3,
+      "term": "小满",
+      "start": 26,
+      "end": 28,
+      "clauseStart": 26,
+      "clause": "小满从柜台后探出头",
+      "why": "one",
+      "suggestion": "name",
+      "candidates": [
+        {
+          "id": "season",
+          "signals": []
+        },
+        {
+          "id": "name",
+          "signals": [
+            "柜台"
+          ]
+        }
+      ],
+      "decision": "name",
+      "note": "",
+      "english": "Xiaoman",
+      "receiptId": "qr_1005c0fbf3d4437296b88096"
+    },
+    {
+      "line": 4,
+      "term": "红灯",
+      "start": 45,
+      "end": 47,
+      "clauseStart": 42,
+      "clause": "暗房的红灯还亮着",
+      "why": "one",
+      "suggestion": "lamp",
+      "candidates": [
+        {
+          "id": "lamp",
+          "signals": [
+            "暗房"
+          ]
+        },
+        {
+          "id": "street",
+          "signals": []
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 5,
+      "term": "红灯",
+      "start": 55,
+      "end": 57,
+      "clauseStart": 52,
+      "clause": "路口的红灯变成了绿灯",
+      "why": "one",
+      "suggestion": "street",
+      "candidates": [
+        {
+          "id": "lamp",
+          "signals": []
+        },
+        {
+          "id": "street",
+          "signals": [
+            "路口",
+            "绿灯"
+          ]
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 6,
+      "term": "旧相机",
+      "start": 71,
+      "end": 74,
+      "clauseStart": 64,
+      "clause": "她望着墙上那台旧相机",
+      "why": "one",
+      "suggestion": "wall",
+      "candidates": [
+        {
+          "id": "camera",
+          "signals": []
+        },
+        {
+          "id": "wall",
+          "signals": [
+            "墙上"
+          ]
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 7,
+      "term": "旧相机",
+      "start": 83,
+      "end": 86,
+      "clauseStart": 76,
+      "clause": "我把随身带来的旧相机递给师傅",
+      "why": "one",
+      "suggestion": "camera",
+      "candidates": [
+        {
+          "id": "camera",
+          "signals": [
+            "递给师傅"
+          ]
+        },
+        {
+          "id": "wall",
+          "signals": []
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 8,
+      "term": "红灯",
+      "start": 95,
+      "end": 97,
+      "clauseStart": 92,
+      "clause": "窗外的红灯灭了",
+      "why": "absent",
+      "suggestion": null,
+      "candidates": [
+        {
+          "id": "lamp",
+          "signals": []
+        },
+        {
+          "id": "street",
+          "signals": []
+        }
+      ],
+      "decision": "ask",
+      "note": "Ask whether this is inside the lab.",
+      "english": null,
+      "receiptId": null
+    },
+    {
+      "line": 9,
+      "term": "小满",
+      "start": 105,
+      "end": 107,
+      "clauseStart": 101,
+      "clause": "到了明年小满",
+      "why": "one",
+      "suggestion": "season",
+      "candidates": [
+        {
+          "id": "season",
+          "signals": [
+            "明年"
+          ]
+        },
+        {
+          "id": "name",
+          "signals": []
+        }
+      ],
+      "decision": "pending",
+      "note": "",
+      "english": null,
+      "receiptId": null
+    }
+  ]
+}

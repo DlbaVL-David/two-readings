@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Two Readings · 南街译注</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true" class="seal">译</span><strong>Two Readings</strong><span class="tagline" data-t="brand"></span></div>
+  <nav aria-label="Tools"><button id="help" data-t="help"></button><button id="language"></button>
+  <button id="save" class="ink" data-t="save"></button></nav>
+</div></header>
+<main class="wrap">
+  <section class="cover">
+    <img src="@@ART@@" alt="">
+    <div class="coverCopy">
+      <span class="cap" data-t="eyebrow"></span>
+      <h1 data-t="title"></h1>
+      <p data-t="sub"></p>
+    </div>
+  </section>
+  <div class="strip">
+    <div id="edition"><span class="dot"></span><span id="loaded"></span></div>
+    <div class="actions"><button data-t="edit" id="edit"></button><button id="load" data-t="load"></button>
+      <input type="file" accept=".json,application/json" hidden id="pick"></div>
+  </div>
+  <div class="columns">
+    <section id="left" class="paper">
+      <div class="row sectionHead">
+        <h2 data-t="passage"></h2><div class="counts"><span id="count"></span><progress id="meter" max="10" value="0"></progress></div>
+      </div>
+      <div class="pills" id="filter"></div>
+      <div class="lines" id="lines"></div>
+      <div class="footnote" id="legend" data-t="legend"></div>
+    </section>
+    <section id="right" class="paper" tabindex="-1" aria-labelledby="review-title">
+      <div class="row sectionHead">
+        <h2 id="review-title" data-t="review"></h2>
+        <div class="pager"><span id="at"></span><button id="back">←</button><button id="forth">→</button></div>
+      </div>
+      <div id="body"></div>
+    </section>
+  </div>
+  <footer><span data-t="footer"></span><button id="pin" class="mono"></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="row"><h2 id="modal-title"></h2><button id="close">×</button></div><div id="inside"></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict';
+@@CODE@@
+</script>
+</body>
+</html>

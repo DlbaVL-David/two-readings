@@ -1,0 +1,42 @@
+[
+  {
+    "id": "season",
+    "query": "calendar",
+    "slug": "solar-term"
+  },
+  {
+    "id": "name",
+    "query": "shopkeeper",
+    "slug": "given-name"
+  },
+  {
+    "id": "lamp",
+    "query": "safelight",
+    "slug": "darkroom-lamp"
+  },
+  {
+    "id": "street",
+    "query": "crosswalk",
+    "slug": "traffic-signal"
+  },
+  {
+    "id": "camera",
+    "query": "rangefinder",
+    "slug": "visitor-camera"
+  },
+  {
+    "id": "wall",
+    "query": "heirloom",
+    "slug": "wall-camera"
+  },
+  {
+    "id": "studio",
+    "query": "storefront",
+    "slug": "studio-brand"
+  },
+  {
+    "id": "road",
+    "query": "itinerary",
+    "slug": "road-name"
+  }
+]
