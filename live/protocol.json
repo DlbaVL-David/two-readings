@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "scope": "Synthetic first-cut subtitle cues. Trial is separate from CutNote's evaluation. One cold agent session per cue, one approved search at most, no retries or manual fixes. The model may return HOLD without a call. An exact vocabulary entry is usable only with a matching verified search hit. An editor must resolve missing clues or competing signals. Frozen sample, not a population estimate.",
+  "choices": {
+    "小满": [
+      [
+        "calendar",
+        "seasonal date"
+      ],
+      [
+        "shopkeeper",
+        "personal name"
+      ]
+    ],
+    "红灯": [
+      [
+        "safelight",
+        "darkroom lamp"
+      ],
+      [
+        "crosswalk",
+        "traffic signal"
+      ]
+    ],
+    "旧相机": [
+      [
+        "rangefinder",
+        "camera brought in by the visitor"
+      ],
+      [
+        "heirloom",
+        "family camera on display"
+      ]
+    ],
+    "南街": [
+      [
+        "storefront",
+        "photo studio name"
+      ],
+      [
+        "itinerary",
+        "street name"
+      ]
+    ]
+  },
+  "items": [
+    [
+      "01",
+      "小满",
+      "小满在柜台边招手示意我坐下。",
+      "shopkeeper",
+      "explicit"
+    ],
+    [
+      "02",
+      "红灯",
+      "斑马线前的红灯让车队停了下来。",
+      "crosswalk",
+      "explicit"
+    ],
+    [
+      "03",
+      "南街",
+      "我在找南街。",
+      null,
+      "open"
+    ],
+    [
+      "04",
+      "旧相机",
+      "父亲生前留下的旧相机被我们摆回原处。",
+      "heirloom",
+      "paraphrase"
+    ],
+    [
+      "05",
+      "南街",
+      "老店招上的南街照相馆五个字已掉漆。",
+      "storefront",
+      "explicit"
+    ],
+    [
+      "06",
+      "红灯",
+      "暗房的红灯映在相纸上。",
+      "safelight",
+      "explicit"
+    ],
+    [
+      "07",
+      "旧相机",
+      "谁把旧相机拿走了？",
+      null,
+      "open"
+    ],
+    [
+      "08",
+      "小满",
+      "每逢小满，爷爷便给门前的石榴树拍一张照。",
+      "calendar",
+      "explicit"
+    ],
+    [
+      "09",
+      "南街",
+      "司机说，拐进南街就能看见书店。",
+      "itinerary",
+      "paraphrase"
+    ],
+    [
+      "10",
+      "旧相机",
+      "你手里这台旧相机，是我带来的。",
+      "rangefinder",
+      "explicit"
+    ],
+    [
+      "11",
+      "小满",
+      "我依然记得小满。",
+      null,
+      "open"
+    ],
+    [
+      "12",
+      "红灯",
+      "学生们等红灯转绿，才敢走去对面的校门。",
+      "crosswalk",
+      "paraphrase"
+    ],
+    [
+      "13",
+      "南街",
+      "公交车沿南街一路向北。",
+      "itinerary",
+      "explicit"
+    ],
+    [
+      "14",
+      "小满",
+      "小满把钥匙递给母亲，背起书包跑了。",
+      "shopkeeper",
+      "paraphrase"
+    ],
+    [
+      "15",
+      "旧相机",
+      "我看了看墙上那台旧相机。",
+      "heirloom",
+      "explicit"
+    ],
+    [
+      "16",
+      "红灯",
+      "红灯又亮了。",
+      null,
+      "open"
+    ]
+  ]
+}

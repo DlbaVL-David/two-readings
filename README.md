@@ -12,6 +12,8 @@ Save `TwoReadings.html` and open it in a browser. Select **01** and **04** to se
 
 The bilingual desk reads the archived excerpts. It never calls a server or rewrites the script. Save the JSON to continue or send a reading copy as plain text. The [sample handoff](desk/example.json) records two different choices and an unresolved question. Both alternatives stay in the evidence even on a hold.
 
+**[Who covers the night shift?](live/README.md)** A separate local-model experiment shows a wrong translation with a valid receipt. Compare 32 fictional cues, including the cases where the simpler rule works better. [Download the offline report](https://github.com/DlbaVL-David/two-readings/raw/refs/heads/main/live/FieldTest.html).
+
 ## Verify locally
 
 Use Node 20+ and npm. The installation needs registry access on a cold cache. All remaining steps run locally without weights, credentials or a database.

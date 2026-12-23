@@ -1,0 +1,32 @@
+{
+  "number": "17",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 红灯\nScene: 红灯穿过显影盘上方的薄雾。\nCall mcp__knolo__knolo_search with {\"query\":\"safelight\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "safelight"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-6c377dd234b0a4dd455ca557f0a53181f5cce77bf69d5e0e59e3def507acfb50",
+    "kind": "chunk",
+    "excerpt": "source: source/darkroom-lamp/SKILL.md\nlocator: lines 1-13\n\n# Inside the darkroom\n\nLookup: safelight\nSource: 红灯\nEnglish: safelight\nSignals: 暗房|冲洗室|显影盘|相纸\n\nIn a printmaking scene, name the lamp by its function. This is an editorial choice for this film. A colour alone cannot identify the light or establish its technical suitability.\n\n暗房中按剧情用功能名称，单凭颜色无法认定灯具类型。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 595,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-9c1b3bb85d290118f1119938813cf447b02bcb16701307bbd7ce8549469ab032",
+    "resultRoot": "sha256-ffaebf2d8c2bdc14346aee96c9b8f78abb0a7ac913499bc2d7d751a3fb369135",
+    "receiptId": "qr_39bb727f09ae433dbbfe487c",
+    "match": "all"
+  },
+  "answer": "safelight",
+  "stop": null,
+  "elapsedMs": 2098
+}

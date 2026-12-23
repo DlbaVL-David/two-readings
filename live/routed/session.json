@@ -1,0 +1,38 @@
+{
+  "planHash": "173a8cd92f24a22a26b5e105c383ec7cd5cc6b8a79766c98bf4b3af39ca0f68a",
+  "pins": {
+    "sha256": "dffefe230ab02379f453be5f92f6ee2def9c17935f7c7c86ee1c9b15b25aac3a",
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "sourceDigest": "1f62ce2dbe7fc49f17a63fa3c3652c6de85cacbe22b1c8608e97137dae3c6e7a",
+    "bytes": 11801,
+    "chunks": 8
+  },
+  "deviceName": "NVIDIA GeForce RTX 3080",
+  "settings": {
+    "device": "Vulkan0",
+    "threads": "auto",
+    "contextWindow": 8192,
+    "outputTokenLimit": 512,
+    "gpuLayers": "auto",
+    "idleSeconds": 120,
+    "kvCache": "f16",
+    "generationAcceleration": false
+  },
+  "modelId": "spark-x2.6-1.7b",
+  "modelRevision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+  "modelBytesSha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+  "sparkCommit": "45b8d5fa06f744e035667becd115bef1b1b212e1",
+  "tools": [
+    "knolo_get",
+    "knolo_search",
+    "knolo_status",
+    "knolo_verify"
+  ],
+  "thinkingLevel": "off",
+  "toolMode": "confirm",
+  "node": "v24.21.0",
+  "os": "win32",
+  "arch": "x64",
+  "server": "0.2.6",
+  "cli": "6.2.13"
+}

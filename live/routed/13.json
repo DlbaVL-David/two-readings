@@ -1,0 +1,32 @@
+{
+  "number": "13",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 南街\nScene: 公交车沿南街一路向北。\nCall mcp__knolo__knolo_search with {\"query\":\"itinerary\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "itinerary"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-d8e593e2f6202e57e9f5d630abf7f8ed01c0ee64acff8c0c87e94905718f0848",
+    "kind": "chunk",
+    "excerpt": "source: source/road-name/SKILL.md\nlocator: lines 1-13\n\n# A street in the story\n\nLookup: itinerary\nSource: 南街\nEnglish: South Street\nSignals: 雨落|路名|公交车|停在|车站|街口|街道\n\nThe English location list calls the road South Street. If a stop or junction has been added in a revision, confirm that detail separately. This card supplies the street name only.\n\n本片地名表中，街道写作 South Street。站名与路口后缀另行确认。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 625,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-5b26bb7818a93880772bbd3413b6d3bca928135f4a2b1dbeeba8aae0d67780df",
+    "resultRoot": "sha256-a7ac917fc071dd9d97e321dcba96881ac67db3d16a3bc316d0656e5cebd672a4",
+    "receiptId": "qr_dc60bc65f14547cca3aab0a6",
+    "match": "all"
+  },
+  "answer": "South Street",
+  "stop": null,
+  "elapsedMs": 1978
+}

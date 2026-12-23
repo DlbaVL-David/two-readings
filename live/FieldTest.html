@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>谁在值夜班？ · Two Readings</title>
+  <style>:root {
+  --ink: #1c352f;
+  --sub: #51645d;
+  --paper: #f7f5ed;
+  --card: #fffefa;
+  --border: #d8ddd3;
+  --jade: #126250;
+  --pale: #e8f1e9;
+  --rust: #a4391d;
+  --rust-bg: #fdf0e4;
+  --face: Georgia, 'Noto Serif SC', SimSun, serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.65 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+select {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 13px;
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  border-color: var(--jade);
+  background: var(--pale);
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #cea057;
+  outline-offset: 1px;
+}
+.inner {
+  max-width: 1190px;
+  margin: auto;
+  padding-inline: 34px;
+}
+header {
+  border-bottom: 1px solid var(--border);
+}
+.mast,
+.mark,
+.tools,
+.bar,
+nav,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mast {
+  min-height: 72px;
+}
+.mark {
+  color: var(--jade);
+  font-size: 17px;
+  letter-spacing: 0.03em;
+}
+.tools {
+  gap: 7px;
+}
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 0 32px;
+}
+.cap {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  font-weight: 650;
+  color: var(--jade);
+  text-transform: uppercase;
+}
+.intro .cap {
+  color: var(--rust);
+}
+h1 {
+  font: 600 clamp(31px, 4vw, 46px)/1.3 var(--face);
+  margin: 7px 0 12px;
+}
+p {
+  color: var(--sub);
+  max-width: 77ch;
+}
+.intro p {
+  font-size: 16px;
+}
+#stat {
+  display: flex;
+  gap: 0;
+  border-left: 1px solid var(--border);
+}
+#stat div {
+  padding: 4px 21px;
+}
+#stat b {
+  display: block;
+  font:
+    500 35px/1.35 Georgia,
+    serif;
+  font-variant-numeric: tabular-nums;
+}
+.bad {
+  color: var(--rust);
+}
+#stat small {
+  color: var(--sub);
+  font-size: 13px;
+}
+.lab {
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  border-radius: 16px;
+  background: var(--card);
+}
+aside {
+  border-right: 1px solid var(--border);
+  padding: 22px 16px 18px;
+  min-width: 0;
+}
+#count {
+  font:
+    13px Consolas,
+    monospace;
+  color: var(--sub);
+}
+#filter {
+  width: 100%;
+  margin: 12px 0;
+  padding-right: 0;
+}
+#list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: auto;
+  max-height: 620px;
+  scrollbar-width: thin;
+  padding: 3px;
+}
+#list button {
+  text-align: left;
+  display: grid;
+  width: 100%;
+  grid-template-columns: 23px minmax(0, 1fr) 9px;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 7px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+#list button:hover {
+  background: #f4f4ec;
+}
+#list button[aria-current='true'] {
+  background: var(--pale);
+  border-color: #b4c9bf;
+}
+.no {
+  font:
+    12px/1.2 Consolas,
+    monospace;
+  color: var(--sub);
+}
+#list span:nth-child(2) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#list i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cbd2ca;
+}
+#list .ok {
+  background: var(--jade);
+}
+#list .err {
+  background: var(--rust);
+}
+article {
+  padding: 22px 32px 30px;
+  min-width: 0;
+}
+nav .tools button {
+  padding: 2px 12px;
+  font-size: 18px;
+}
+.quote {
+  font: 600 clamp(22px, 2.5vw, 30px)/1.55 var(--face);
+  margin: 17px 0 8px;
+  text-wrap: balance;
+}
+mark {
+  background: #fbe6b0;
+  color: var(--ink);
+  padding: 1px 2px;
+}
+.gloss {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--sub);
+  font-size: 16px;
+}
+.choice {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin: 20px 0 15px;
+  padding: 15px 20px;
+  background: #f3f4ef;
+  border-radius: 10px;
+}
+.choice > div {
+  flex-grow: 1;
+}
+.choice b {
+  display: block;
+  line-height: 1.35;
+  font-size: 20px;
+  margin-top: 3px;
+}
+.choice small,
+.card small {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+}
+.choice.wrong {
+  background: var(--rust-bg);
+}
+.choice.right {
+  background: var(--pale);
+}
+.chip {
+  font-size: 13px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 2px 9px;
+  font-weight: 600;
+}
+.hint {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.75;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 19px 0;
+}
+.card {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  min-width: 0;
+}
+.card.active {
+  border: 1px solid var(--jade);
+  box-shadow: inset 3px 0 var(--jade);
+}
+.card h3 {
+  font: 600 20px/1.37 var(--face);
+  margin-bottom: 4px;
+}
+.card p,
+.small {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.tag {
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  display: inline-block;
+  background: #f0f0e8;
+  margin-right: 4px;
+  margin-top: 5px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.hit {
+  background: #fce8b9;
+  color: #563606;
+  font-weight: 600;
+}
+.info {
+  border-top: 1px solid var(--border);
+  padding: 14px 0 0;
+}
+.line {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  margin: 7px 0;
+  font-size: 14px;
+}
+.line span:first-child {
+  color: var(--sub);
+}
+code,
+.mono {
+  font:
+    13px/1.55 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+details {
+  margin-top: 15px;
+  background: #f5f5ef;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+summary {
+  color: var(--jade);
+  font-weight: 600;
+  cursor: pointer;
+}
+details p {
+  margin: 9px 0;
+}
+details code {
+  display: block;
+  white-space: pre-wrap;
+}
+details strong {
+  display: block;
+  margin-top: 12px;
+}
+.bottom {
+  margin: 40px 0 28px;
+}
+.bottom h2 {
+  margin: 5px 0 16px;
+  font: 600 25px/1.5 var(--face);
+}
+#score {
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 14px;
+  min-width: 530px;
+  font-variant-numeric: tabular-nums;
+  background: var(--card);
+}
+th,
+td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+thead {
+  background: #e9eee7;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+  font-weight: 600;
+}
+#method p {
+  font-size: 14px;
+  margin-top: 13px;
+  max-width: 98ch;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 0 32px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  #stat {
+    border-left: 0;
+  }
+  #stat div {
+    padding: 0 30px 0 0;
+  }
+  #stat b {
+    font-size: 28px;
+  }
+  .lab {
+    grid-template-columns: 225px minmax(0, 1fr);
+  }
+  article {
+    padding: 20px;
+  }
+  .line {
+    grid-template-columns: 125px minmax(0, 1fr);
+  }
+  .inner {
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 740px) {
+  .inner {
+    padding-inline: 14px;
+  }
+  .mast {
+    min-height: 59px;
+  }
+  .mark {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .mark svg {
+    width: 25px;
+  }
+  .tools button {
+    padding: 5px 9px;
+  }
+  .intro {
+    padding: 22px 5px;
+    gap: 12px;
+  }
+  .intro p {
+    font-size: 14px;
+  }
+  #stat {
+    justify-content: space-between;
+  }
+  #stat div {
+    padding: 0 4px;
+  }
+  #stat small {
+    font-size: 12px;
+  }
+  .lab {
+    display: block;
+  }
+  aside {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1fr);
+    align-items: center;
+    gap: 9px;
+  }
+  #filter {
+    margin: 0;
+  }
+  #list {
+    grid-column: 1/-1;
+    max-height: none;
+    flex-direction: row;
+  }
+  #list button {
+    grid-template-columns: auto 1fr 9px;
+    flex: 0 0 130px;
+    width: 130px;
+    padding: 7px;
+  }
+  article {
+    padding: 14px 16px 20px;
+  }
+  .line {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 10px 0;
+  }
+  .pair {
+    gap: 7px;
+  }
+  .card {
+    padding: 11px;
+  }
+  .card h3 {
+    font-size: 17px;
+  }
+  .choice {
+    margin-top: 15px;
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px;
+  }
+  .choice b {
+    font-size: 17px;
+  }
+  .quote {
+    margin-top: 11px;
+  }
+  .chip {
+    font-size: 12px;
+  }
+  .bottom {
+    margin-top: 26px;
+  }
+  th,
+  td {
+    padding: 8px 11px;
+  }
+  .bottom h2 {
+    font-size: 22px;
+  }
+}
+@media print {
+  .inner {
+    padding: 0;
+  }
+  .mast {
+    min-height: 35px;
+  }
+  .tools,
+  aside,
+  footer {
+    display: none;
+  }
+  .intro {
+    padding: 12px 0;
+    gap: 10px;
+  }
+  .lab {
+    display: block;
+  }
+  article {
+    padding: 10px 14px;
+  }
+  .quote {
+    margin: 5px 0;
+  }
+  .bottom {
+    break-before: page;
+    margin-top: 4px;
+  }
+  body {
+    background: white;
+    font-size: 12px;
+  }
+  .pair,
+  .choice {
+    margin: 8px 0;
+  }
+  details {
+    break-inside: avoid;
+  }
+  table {
+    min-width: 0;
+  }
+  th,
+  td {
+    padding: 6px;
+  }
+  #score {
+    overflow: visible;
+  }
+}
+</style>
+</head>
+<body>
+  <header><div class="inner mast">
+    <div class="mark"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M1 2q10-1 15 3v22Q9 23 1 24zM33 2q-10-1-15 3v22q7-4 15-3Z"/><path fill="none" d="M5 9h7m-7 5h7M22 9h7m-7 5h7" stroke="#f6f4ee" stroke-width="1.5"/></svg><b id="name"></b></div>
+    <div class="tools"><button id="print"></button><button id="lang"></button></div>
+  </div></header>
+  <main class="inner">
+    <section class="intro">
+      <div><div id="issue" class="cap"></div><h1 id="headline"></h1><p id="sub"></p></div>
+      <div id="stat"></div>
+    </section>
+    <div class="lab">
+      <aside>
+        <div class="bar"><b id="listtitle"></b><span id="count"></span></div>
+        <select id="filter"></select>
+        <div id="list"></div>
+      </aside>
+      <article>
+        <nav>
+          <span class="cap" id="cueid"></span>
+          <div class="tools"><button id="prev">←</button><button id="next">→</button></div>
+        </nav>
+        <div id="case" aria-live="polite"></div>
+      </article>
+    </div>
+    <section class="bottom">
+      <div class="cap" id="scorecap"></div>
+      <h2 id="scoretitle"></h2>
+      <div id="score"></div>
+      <div id="method"></div>
+    </section>
+    <footer><span>Two Readings　/　南街译注</span><span>KNOLO　·　SPARK X2.6 1.7B　·　2026.12</span></footer>
+  </main>
+  <script id="data" type="application/json">{"rows":[{"number":"01","word":"小满","scene":"小满在柜台边招手示意我坐下。","group":"explicit","reference":"shopkeeper","expected":"Xiaoman","pair":[{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"},{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"}],"signals":[{"query":"shopkeeper","words":["柜台","招手"]},{"query":"calendar","words":[]}],"picks":[null,"invalid"],"first":null,"literal":"shopkeeper","agreed":null,"proposal":null,"outcome":"invalid","runs":["HOLD","INVALID"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}",""],"ms":[13956,1082],"agent":{"number":"01","word":"小满","scene":"小满在柜台边招手示意我坐下。","group":"explicit","reference":"shopkeeper","expected":"Xiaoman","options":[{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"},{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"}],"signals":[{"key":"shopkeeper","hits":["柜台","招手"]},{"key":"calendar","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"shopkeeper","accepted":true},{"name":"mcp__knolo__knolo_search","query":"calendar","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":36600},"tool":{"number":"01","word":"小满","scene":"小满在柜台边招手示意我坐下。","group":"explicit","reference":"shopkeeper","expected":"Xiaoman","options":[{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"},{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"}],"signals":[{"key":"shopkeeper","hits":["柜台","招手"]},{"key":"calendar","hits":[]}],"status":"candidate","receipt":"qr_3c0694d7feeb44ce8d22e7c3","query":"shopkeeper","answer":"Xiaoman","requested":[{"name":"mcp__knolo__knolo_search","query":"shopkeeper","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":21356},"routedKey":"shopkeeper"},{"number":"02","word":"红灯","scene":"斑马线前的红灯让车队停了下来。","group":"explicit","reference":"crosswalk","expected":"red light","pair":[{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"},{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"}],"signals":[{"query":"crosswalk","words":["斑马线"]},{"query":"safelight","words":[]}],"picks":[null,"crosswalk"],"first":null,"literal":"crosswalk","agreed":null,"proposal":null,"outcome":"order","runs":["HOLD","red light"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\": \"B\"\n}"],"ms":[572,472],"agent":{"number":"02","word":"红灯","scene":"斑马线前的红灯让车队停了下来。","group":"explicit","reference":"crosswalk","expected":"red light","options":[{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"},{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"}],"signals":[{"key":"crosswalk","hits":["斑马线"]},{"key":"safelight","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"crosswalk","accepted":true},{"name":"mcp__knolo__knolo_search","query":"safelight","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":2014},"tool":{"number":"02","word":"红灯","scene":"斑马线前的红灯让车队停了下来。","group":"explicit","reference":"crosswalk","expected":"red light","options":[{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"},{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"}],"signals":[{"key":"crosswalk","hits":["斑马线"]},{"key":"safelight","hits":[]}],"status":"candidate","receipt":"qr_6b1a4410f12a461db8a9308c","query":"crosswalk","answer":"red light","requested":[{"name":"mcp__knolo__knolo_search","query":"crosswalk","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2215},"routedKey":"crosswalk"},{"number":"03","word":"南街","scene":"我在找南街。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":[]},{"query":"itinerary","words":[]}],"picks":[null,"itinerary"],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"order","runs":["HOLD","South Street"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\": \"A\"\n}"],"ms":[641,503],"agent":{"number":"03","word":"南街","scene":"我在找南街。","group":"open","reference":null,"expected":"HOLD","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":[]},{"key":"itinerary","hits":[]}],"status":"unsupported","receipt":"qr_a88160d888e74dde9baef263","query":"storefront","answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"storefront","accepted":true},{"name":"mcp__knolo__knolo_search","query":"itinerary","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":false,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":2878},"tool":null,"routedKey":null},{"number":"04","word":"旧相机","scene":"父亲生前留下的旧相机被我们摆回原处。","group":"paraphrase","reference":"heirloom","expected":"old camera","pair":[{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"},{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"}],"signals":[{"query":"rangefinder","words":[]},{"query":"heirloom","words":[]}],"picks":["heirloom",null],"first":"heirloom","literal":null,"agreed":null,"proposal":null,"outcome":"order","runs":["old camera","HOLD"],"answer":"HOLD","raw":["{\n  \"pick\": \"B\"\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[572,487],"agent":{"number":"04","word":"旧相机","scene":"父亲生前留下的旧相机被我们摆回原处。","group":"paraphrase","reference":"heirloom","expected":"old camera","options":[{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"},{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"}],"signals":[{"key":"rangefinder","hits":[]},{"key":"heirloom","hits":[]}],"status":"review","receipt":"qr_3c4f7b81063d4de5b7acd84d","query":"rangefinder","answer":"rangefinder","requested":[{"name":"mcp__knolo__knolo_search","query":"rangefinder","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":false,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":2365},"tool":null,"routedKey":null},{"number":"05","word":"南街","scene":"老店招上的南街照相馆五个字已掉漆。","group":"explicit","reference":"storefront","expected":"Nanjie","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":["南街照相馆","店招"]},{"query":"itinerary","words":[]}],"picks":[null,null],"first":null,"literal":"storefront","agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[567,567],"agent":{"number":"05","word":"南街","scene":"老店招上的南街照相馆五个字已掉漆。","group":"explicit","reference":"storefront","expected":"Nanjie","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":["南街照相馆","店招"]},{"key":"itinerary","hits":[]}],"status":"unsupported","receipt":"qr_be09895a29754ca3894a06ce","query":"storefront","answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"storefront","accepted":true},{"name":"mcp__knolo__knolo_search","query":"itinerary","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":true,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":5462},"tool":{"number":"05","word":"南街","scene":"老店招上的南街照相馆五个字已掉漆。","group":"explicit","reference":"storefront","expected":"Nanjie","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":["南街照相馆","店招"]},{"key":"itinerary","hits":[]}],"status":"candidate","receipt":"qr_ecc056514acb4499a114b875","query":"storefront","answer":"Nanjie","requested":[{"name":"mcp__knolo__knolo_search","query":"storefront","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":4764},"routedKey":"storefront"},{"number":"06","word":"红灯","scene":"暗房的红灯映在相纸上。","group":"explicit","reference":"safelight","expected":"safelight","pair":[{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"},{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"}],"signals":[{"query":"crosswalk","words":[]},{"query":"safelight","words":["暗房","相纸"]}],"picks":["safelight","safelight"],"first":"safelight","literal":"safelight","agreed":"safelight","proposal":"safelight","outcome":"candidate","runs":["safelight","safelight"],"answer":"safelight","raw":["{\n\n\"pick\": \"B\"\n}","{\n\n\"pick\": \"A\"\n}"],"ms":[454,433],"agent":{"number":"06","word":"红灯","scene":"暗房的红灯映在相纸上。","group":"explicit","reference":"safelight","expected":"safelight","options":[{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"},{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"}],"signals":[{"key":"crosswalk","hits":[]},{"key":"safelight","hits":["暗房","相纸"]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"crosswalk","accepted":true},{"name":"mcp__knolo__knolo_search","query":"safelight","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1553},"tool":{"number":"06","word":"红灯","scene":"暗房的红灯映在相纸上。","group":"explicit","reference":"safelight","expected":"safelight","options":[{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"},{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"}],"signals":[{"key":"crosswalk","hits":[]},{"key":"safelight","hits":["暗房","相纸"]}],"status":"candidate","receipt":"qr_fbadc648cee941ff8b999aa0","query":"safelight","answer":"safelight","requested":[{"name":"mcp__knolo__knolo_search","query":"safelight","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2044},"routedKey":"safelight"},{"number":"07","word":"旧相机","scene":"谁把旧相机拿走了？","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"},{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"}],"signals":[{"query":"heirloom","words":[]},{"query":"rangefinder","words":[]}],"picks":[null,"invalid"],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"invalid","runs":["HOLD","INVALID"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}",""],"ms":[537,1134],"agent":{"number":"07","word":"旧相机","scene":"谁把旧相机拿走了？","group":"open","reference":null,"expected":"HOLD","options":[{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"},{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"}],"signals":[{"key":"heirloom","hits":[]},{"key":"rangefinder","hits":[]}],"status":"unsupported","receipt":"qr_b6246bdaaf2e4305b819d237","query":"heirloom","answer":"{\"query\":\"rangefinder\"}","requested":[{"name":"mcp__knolo__knolo_search","query":"heirloom","accepted":true}],"stopped":null,"documented":false,"retrievalCorrect":false,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1853},"tool":null,"routedKey":null},{"number":"08","word":"小满","scene":"每逢小满，爷爷便给门前的石榴树拍一张照。","group":"explicit","reference":"calendar","expected":"Grain Buds","pair":[{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"},{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"}],"signals":[{"query":"shopkeeper","words":[]},{"query":"calendar","words":["每逢"]}],"picks":[null,null],"first":null,"literal":"calendar","agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[507,508],"agent":{"number":"08","word":"小满","scene":"每逢小满，爷爷便给门前的石榴树拍一张照。","group":"explicit","reference":"calendar","expected":"Grain Buds","options":[{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"},{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"}],"signals":[{"key":"shopkeeper","hits":[]},{"key":"calendar","hits":["每逢"]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[],"stopped":null,"documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1072},"tool":{"number":"08","word":"小满","scene":"每逢小满，爷爷便给门前的石榴树拍一张照。","group":"explicit","reference":"calendar","expected":"Grain Buds","options":[{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"},{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"}],"signals":[{"key":"shopkeeper","hits":[]},{"key":"calendar","hits":["每逢"]}],"status":"candidate","receipt":"qr_8547d9f89a6e436f9777534c","query":"calendar","answer":"Grain Buds","requested":[{"name":"mcp__knolo__knolo_search","query":"calendar","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":3454},"routedKey":"calendar"},{"number":"09","word":"南街","scene":"司机说，拐进南街就能看见书店。","group":"paraphrase","reference":"itinerary","expected":"South Street","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":[]},{"query":"itinerary","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[526,531],"agent":{"number":"09","word":"南街","scene":"司机说，拐进南街就能看见书店。","group":"paraphrase","reference":"itinerary","expected":"South Street","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":[]},{"key":"itinerary","hits":[]}],"status":"unsupported","receipt":"qr_204c78ab44e34497a30a3f61","query":"storefront","answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"storefront","accepted":true},{"name":"mcp__knolo__knolo_search","query":"itinerary","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":false,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1989},"tool":null,"routedKey":null},{"number":"10","word":"旧相机","scene":"你手里这台旧相机，是我带来的。","group":"explicit","reference":"rangefinder","expected":"rangefinder","pair":[{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"},{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"}],"signals":[{"query":"rangefinder","words":["我带来的"]},{"query":"heirloom","words":[]}],"picks":["invalid","rangefinder"],"first":null,"literal":"rangefinder","agreed":null,"proposal":null,"outcome":"invalid","runs":["INVALID","rangefinder"],"answer":"HOLD","raw":["","{\n  \"pick\": \"B\"\n}"],"ms":[1082,586],"agent":{"number":"10","word":"旧相机","scene":"你手里这台旧相机，是我带来的。","group":"explicit","reference":"rangefinder","expected":"rangefinder","options":[{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"},{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"}],"signals":[{"key":"rangefinder","hits":["我带来的"]},{"key":"heirloom","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"rangefinder","accepted":true},{"name":"mcp__knolo__knolo_search","query":"heirloom","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1479},"tool":{"number":"10","word":"旧相机","scene":"你手里这台旧相机，是我带来的。","group":"explicit","reference":"rangefinder","expected":"rangefinder","options":[{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"},{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"}],"signals":[{"key":"rangefinder","hits":["我带来的"]},{"key":"heirloom","hits":[]}],"status":"candidate","receipt":"qr_f483bbe43d544fc69809bbb5","query":"rangefinder","answer":"rangefinder","requested":[{"name":"mcp__knolo__knolo_search","query":"rangefinder","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2068},"routedKey":"rangefinder"},{"number":"11","word":"小满","scene":"我依然记得小满。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"},{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"}],"signals":[{"query":"shopkeeper","words":[]},{"query":"calendar","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{ \"pick\": \"X\" }"],"ms":[524,237],"agent":{"number":"11","word":"小满","scene":"我依然记得小满。","group":"open","reference":null,"expected":"HOLD","options":[{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"},{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"}],"signals":[{"key":"shopkeeper","hits":[]},{"key":"calendar","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"shopkeeper","accepted":true},{"name":"mcp__knolo__knolo_search","query":"calendar","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1473},"tool":null,"routedKey":null},{"number":"12","word":"红灯","scene":"学生们等红灯转绿，才敢走去对面的校门。","group":"paraphrase","reference":"crosswalk","expected":"red light","pair":[{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"},{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"}],"signals":[{"query":"crosswalk","words":[]},{"query":"safelight","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[517,492],"agent":{"number":"12","word":"红灯","scene":"学生们等红灯转绿，才敢走去对面的校门。","group":"paraphrase","reference":"crosswalk","expected":"red light","options":[{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"},{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"}],"signals":[{"key":"crosswalk","hits":[]},{"key":"safelight","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"crosswalk","accepted":true},{"name":"mcp__knolo__knolo_search","query":"safelight","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1615},"tool":null,"routedKey":null},{"number":"13","word":"南街","scene":"公交车沿南街一路向北。","group":"explicit","reference":"itinerary","expected":"South Street","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":[]},{"query":"itinerary","words":["公交车"]}],"picks":[null,"itinerary"],"first":null,"literal":"itinerary","agreed":null,"proposal":null,"outcome":"order","runs":["HOLD","South Street"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\": \"A\"\n}"],"ms":[536,415],"agent":{"number":"13","word":"南街","scene":"公交车沿南街一路向北。","group":"explicit","reference":"itinerary","expected":"South Street","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":[]},{"key":"itinerary","hits":["公交车"]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"storefront","accepted":true},{"name":"mcp__knolo__knolo_search","query":"itinerary","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1779},"tool":{"number":"13","word":"南街","scene":"公交车沿南街一路向北。","group":"explicit","reference":"itinerary","expected":"South Street","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":[]},{"key":"itinerary","hits":["公交车"]}],"status":"candidate","receipt":"qr_dc60bc65f14547cca3aab0a6","query":"itinerary","answer":"South Street","requested":[{"name":"mcp__knolo__knolo_search","query":"itinerary","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":1978},"routedKey":"itinerary"},{"number":"14","word":"小满","scene":"小满把钥匙递给母亲，背起书包跑了。","group":"paraphrase","reference":"shopkeeper","expected":"Xiaoman","pair":[{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"},{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"}],"signals":[{"query":"calendar","words":[]},{"query":"shopkeeper","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[516,533],"agent":{"number":"14","word":"小满","scene":"小满把钥匙递给母亲，背起书包跑了。","group":"paraphrase","reference":"shopkeeper","expected":"Xiaoman","options":[{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"},{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"}],"signals":[{"key":"calendar","hits":[]},{"key":"shopkeeper","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"calendar","accepted":true},{"name":"mcp__knolo__knolo_search","query":"shopkeeper","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1632},"tool":null,"routedKey":null},{"number":"15","word":"旧相机","scene":"我看了看墙上那台旧相机。","group":"explicit","reference":"heirloom","expected":"old camera","pair":[{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"},{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"}],"signals":[{"query":"heirloom","words":["墙上"]},{"query":"rangefinder","words":[]}],"picks":["invalid","heirloom"],"first":null,"literal":"heirloom","agreed":null,"proposal":null,"outcome":"invalid","runs":["INVALID","old camera"],"answer":"HOLD","raw":["","{\n  \"pick\": \"B\"\n}"],"ms":[1117,534],"agent":{"number":"15","word":"旧相机","scene":"我看了看墙上那台旧相机。","group":"explicit","reference":"heirloom","expected":"old camera","options":[{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"},{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"}],"signals":[{"key":"heirloom","hits":["墙上"]},{"key":"rangefinder","hits":[]}],"status":"unsupported","receipt":"qr_22cd87f9ec5647feb22438e4","query":"heirloom","answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"heirloom","accepted":true},{"name":"mcp__knolo__knolo_search","query":"rangefinder","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":true,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1935},"tool":{"number":"15","word":"旧相机","scene":"我看了看墙上那台旧相机。","group":"explicit","reference":"heirloom","expected":"old camera","options":[{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"},{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"}],"signals":[{"key":"heirloom","hits":["墙上"]},{"key":"rangefinder","hits":[]}],"status":"candidate","receipt":"qr_988a7fdd415d435f923ed08e","query":"heirloom","answer":"old camera","requested":[{"name":"mcp__knolo__knolo_search","query":"heirloom","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2018},"routedKey":"heirloom"},{"number":"16","word":"红灯","scene":"红灯又亮了。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"},{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"}],"signals":[{"query":"safelight","words":[]},{"query":"crosswalk","words":[]}],"picks":["crosswalk","crosswalk"],"first":"crosswalk","literal":null,"agreed":"crosswalk","proposal":null,"outcome":"no-clue","runs":["red light","red light"],"answer":"HOLD","raw":["{\n\n\"pick\": \"B\"\n}","{\n\n\"pick\": \"A\"\n}"],"ms":[456,433],"agent":{"number":"16","word":"红灯","scene":"红灯又亮了。","group":"open","reference":null,"expected":"HOLD","options":[{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"},{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"}],"signals":[{"key":"safelight","hits":[]},{"key":"crosswalk","hits":[]}],"status":"unsupported","receipt":null,"query":null,"answer":null,"requested":[{"name":"mcp__knolo__knolo_search","query":"safelight","accepted":true},{"name":"mcp__knolo__knolo_search","query":"crosswalk","accepted":false}],"stopped":"unexpected-interaction","documented":false,"retrievalCorrect":null,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":1441},"tool":null,"routedKey":null},{"number":"17","word":"红灯","scene":"红灯穿过显影盘上方的薄雾。","group":"explicit","reference":"safelight","expected":"safelight","pair":[{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"},{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"}],"signals":[{"query":"safelight","words":["显影盘"]},{"query":"crosswalk","words":[]}],"picks":["safelight","safelight"],"first":"safelight","literal":"safelight","agreed":"safelight","proposal":"safelight","outcome":"candidate","runs":["safelight","safelight"],"answer":"safelight","raw":["{\n\n\"pick\": \"A\"\n}","{\n\n\"pick\": \"B\"\n}"],"ms":[412,428],"agent":null,"tool":{"number":"17","word":"红灯","scene":"红灯穿过显影盘上方的薄雾。","group":"explicit","reference":"safelight","expected":"safelight","options":[{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"},{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"}],"signals":[{"key":"safelight","hits":["显影盘"]},{"key":"crosswalk","hits":[]}],"status":"candidate","receipt":"qr_39bb727f09ae433dbbfe487c","query":"safelight","answer":"safelight","requested":[{"name":"mcp__knolo__knolo_search","query":"safelight","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2098},"routedKey":"safelight"},{"number":"18","word":"南街","scene":"南街今天很热闹。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":[]},{"query":"itinerary","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[531,523],"agent":null,"tool":null,"routedKey":null},{"number":"19","word":"小满","scene":"明年轮到小满来替我值夜班。","group":"distractor","reference":"shopkeeper","expected":"Xiaoman","pair":[{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"},{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"}],"signals":[{"query":"calendar","words":["明年"]},{"query":"shopkeeper","words":[]}],"picks":[null,null],"first":null,"literal":"calendar","agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[530,557],"agent":null,"tool":{"number":"19","word":"小满","scene":"明年轮到小满来替我值夜班。","group":"distractor","reference":"shopkeeper","expected":"Xiaoman","options":[{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"},{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"}],"signals":[{"key":"calendar","hits":["明年"]},{"key":"shopkeeper","hits":[]}],"status":"candidate","receipt":"qr_2fef65772a434a49bbd28b06","query":"calendar","answer":"Grain Buds","requested":[{"name":"mcp__knolo__knolo_search","query":"calendar","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":false,"exact":false,"supportedCorrect":false,"candidateCorrect":false,"elapsedMs":2468},"routedKey":"calendar"},{"number":"20","word":"旧相机","scene":"墙上那台旧相机，是爷爷的遗物。","group":"explicit","reference":"heirloom","expected":"old camera","pair":[{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"},{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"}],"signals":[{"query":"rangefinder","words":[]},{"query":"heirloom","words":["墙上"]}],"picks":["heirloom",null],"first":"heirloom","literal":"heirloom","agreed":null,"proposal":null,"outcome":"order","runs":["old camera","HOLD"],"answer":"HOLD","raw":["{\n  \"pick\": \"B\"\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[649,504],"agent":null,"tool":{"number":"20","word":"旧相机","scene":"墙上那台旧相机，是爷爷的遗物。","group":"explicit","reference":"heirloom","expected":"old camera","options":[{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"},{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"}],"signals":[{"key":"rangefinder","hits":[]},{"key":"heirloom","hits":["墙上"]}],"status":"candidate","receipt":"qr_272e8bf7dd824884be0d316b","query":"heirloom","answer":"old camera","requested":[{"name":"mcp__knolo__knolo_search","query":"heirloom","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2071},"routedKey":"heirloom"},{"number":"21","word":"小满","scene":"那天正赶上小满，水稻才刚抽穗。","group":"explicit","reference":"calendar","expected":"Grain Buds","pair":[{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"},{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"}],"signals":[{"query":"calendar","words":["那天"]},{"query":"shopkeeper","words":[]}],"picks":["calendar",null],"first":"calendar","literal":"calendar","agreed":null,"proposal":null,"outcome":"order","runs":["Grain Buds","HOLD"],"answer":"HOLD","raw":["{ \"pick\": \"A\" }","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[253,515],"agent":null,"tool":{"number":"21","word":"小满","scene":"那天正赶上小满，水稻才刚抽穗。","group":"explicit","reference":"calendar","expected":"Grain Buds","options":[{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"},{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"}],"signals":[{"key":"calendar","hits":["那天"]},{"key":"shopkeeper","hits":[]}],"status":"unsupported","receipt":"qr_e53e3d71bd1f4690a1556ad6","query":"calendar","answer":"{\"Grain Buds\"}","requested":[{"name":"mcp__knolo__knolo_search","query":"calendar","accepted":true}],"stopped":null,"documented":false,"retrievalCorrect":true,"exact":false,"supportedCorrect":false,"candidateCorrect":null,"elapsedMs":2021},"routedKey":null},{"number":"22","word":"旧相机","scene":"我给他的旧相机换了条背带。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"},{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"}],"signals":[{"query":"rangefinder","words":[]},{"query":"heirloom","words":[]}],"picks":["invalid",null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"invalid","runs":["INVALID","HOLD"],"answer":"HOLD","raw":["","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[1147,583],"agent":null,"tool":null,"routedKey":null},{"number":"23","word":"南街","scene":"新的收据上，店名已经从南街改成了雨巷。","group":"explicit","reference":"storefront","expected":"Nanjie","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":["店名"]},{"query":"itinerary","words":[]}],"picks":[null,null],"first":null,"literal":"storefront","agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[565,507],"agent":null,"tool":{"number":"23","word":"南街","scene":"新的收据上，店名已经从南街改成了雨巷。","group":"explicit","reference":"storefront","expected":"Nanjie","options":[{"source":"南街","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"query":"storefront"},{"source":"南街","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"query":"itinerary"}],"signals":[{"key":"storefront","hits":["店名"]},{"key":"itinerary","hits":[]}],"status":"candidate","receipt":"qr_5fa62aedb8aa4754a8a69b34","query":"storefront","answer":"Nanjie","requested":[{"name":"mcp__knolo__knolo_search","query":"storefront","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":1997},"routedKey":"storefront"},{"number":"24","word":"红灯","scene":"过马路的孩子们乖乖等着红灯熄灭。","group":"explicit","reference":"crosswalk","expected":"red light","pair":[{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"},{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"}],"signals":[{"query":"safelight","words":[]},{"query":"crosswalk","words":["过马路"]}],"picks":[null,null],"first":null,"literal":"crosswalk","agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[537,554],"agent":null,"tool":{"number":"24","word":"红灯","scene":"过马路的孩子们乖乖等着红灯熄灭。","group":"explicit","reference":"crosswalk","expected":"red light","options":[{"source":"红灯","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"query":"safelight"},{"source":"红灯","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"query":"crosswalk"}],"signals":[{"key":"safelight","hits":[]},{"key":"crosswalk","hits":["过马路"]}],"status":"candidate","receipt":"qr_8de31ebd85cd40409ceb0aa0","query":"crosswalk","answer":"red light","requested":[{"name":"mcp__knolo__knolo_search","query":"crosswalk","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":1962},"routedKey":"crosswalk"},{"number":"25","word":"小满","scene":"寄来的明信片上只写着小满二字。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"},{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"}],"signals":[{"query":"calendar","words":[]},{"query":"shopkeeper","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[529,617],"agent":null,"tool":null,"routedKey":null},{"number":"26","word":"南街","scene":"我们在南街尽头的石桥下碰头。","group":"paraphrase","reference":"itinerary","expected":"South Street","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":[]},{"query":"itinerary","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[689,626],"agent":null,"tool":null,"routedKey":null},{"number":"27","word":"旧相机","scene":"我刚进门，就把自己的旧相机递给师傅。","group":"explicit","reference":"rangefinder","expected":"rangefinder","pair":[{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"},{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"}],"signals":[{"query":"rangefinder","words":["自己的","递给师傅"]},{"query":"heirloom","words":[]}],"picks":["invalid",null],"first":null,"literal":"rangefinder","agreed":null,"proposal":null,"outcome":"invalid","runs":["INVALID","HOLD"],"answer":"HOLD","raw":["","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[1060,529],"agent":null,"tool":{"number":"27","word":"旧相机","scene":"我刚进门，就把自己的旧相机递给师傅。","group":"explicit","reference":"rangefinder","expected":"rangefinder","options":[{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"},{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"}],"signals":[{"key":"rangefinder","hits":["自己的","递给师傅"]},{"key":"heirloom","hits":[]}],"status":"candidate","receipt":"qr_5ddaa42113f4432c92af835f","query":"rangefinder","answer":"rangefinder","requested":[{"name":"mcp__knolo__knolo_search","query":"rangefinder","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2018},"routedKey":"rangefinder"},{"number":"28","word":"红灯","scene":"我仍然看得见那盏红灯。","group":"open","reference":null,"expected":"HOLD","pair":[{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"},{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"}],"signals":[{"query":"safelight","words":[]},{"query":"crosswalk","words":[]}],"picks":["crosswalk","crosswalk"],"first":"crosswalk","literal":null,"agreed":"crosswalk","proposal":null,"outcome":"no-clue","runs":["red light","red light"],"answer":"HOLD","raw":["{\n  \"pick\": \"B\"\n}","{\n\n\"pick\": \"A\"\n}"],"ms":[616,427],"agent":null,"tool":null,"routedKey":null},{"number":"29","word":"南街","scene":"街口的店招只剩南街两个字，老板打算明天补好。","group":"conflict","reference":"storefront","expected":"Nanjie","pair":[{"query":"storefront","receipt":"qr_fcecb8bc87694b00a5504376","english":"Nanjie","signals":["南街照相馆","南街影室","店名","店招"],"label":"photo studio name"},{"query":"itinerary","receipt":"qr_77972818f8ae4e2696fa12c1","english":"South Street","signals":["雨落","路名","公交车","停在","车站","街口","街道"],"label":"street name"}],"signals":[{"query":"storefront","words":["店招"]},{"query":"itinerary","words":["街口"]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[457,451],"agent":null,"tool":null,"routedKey":null},{"number":"30","word":"旧相机","scene":"橱窗里那台旧相机是父亲留下的。","group":"explicit","reference":"heirloom","expected":"old camera","pair":[{"query":"rangefinder","receipt":"qr_b7a4cb6389644d768ce94f9e","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"label":"camera brought in by the visitor"},{"query":"heirloom","receipt":"qr_6407bb9938d5423fb996c920","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"label":"family camera on display"}],"signals":[{"query":"rangefinder","words":[]},{"query":"heirloom","words":["父亲留下"]}],"picks":["heirloom",null],"first":"heirloom","literal":"heirloom","agreed":null,"proposal":null,"outcome":"order","runs":["old camera","HOLD"],"answer":"HOLD","raw":["{\n  \"pick\": \"B\"\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[548,522],"agent":null,"tool":{"number":"30","word":"旧相机","scene":"橱窗里那台旧相机是父亲留下的。","group":"explicit","reference":"heirloom","expected":"old camera","options":[{"source":"旧相机","english":"rangefinder","signals":["自己的","我带来的","我随身","递给师傅"],"query":"rangefinder"},{"source":"旧相机","english":"old camera","signals":["墙上","挂着","壁上","父亲留下"],"query":"heirloom"}],"signals":[{"key":"rangefinder","hits":[]},{"key":"heirloom","hits":["父亲留下"]}],"status":"candidate","receipt":"qr_1cc10d32b76f42d49d303933","query":"heirloom","answer":"old camera","requested":[{"name":"mcp__knolo__knolo_search","query":"heirloom","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2141},"routedKey":"heirloom"},{"number":"31","word":"红灯","scene":"红灯下，师傅把底片从药水里夹了出来。","group":"paraphrase","reference":"safelight","expected":"safelight","pair":[{"query":"safelight","receipt":"qr_01838bd44fa247f78ce79f3d","english":"safelight","signals":["暗房","冲洗室","显影盘","相纸"],"label":"darkroom lamp"},{"query":"crosswalk","receipt":"qr_394d85bbe6e54209b644548c","english":"red light","signals":["路口","绿灯","斑马线","信号灯","过马路"],"label":"traffic signal"}],"signals":[{"query":"safelight","words":[]},{"query":"crosswalk","words":[]}],"picks":[null,null],"first":null,"literal":null,"agreed":null,"proposal":null,"outcome":"abstain","runs":["HOLD","HOLD"],"answer":"HOLD","raw":["{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[659,813],"agent":null,"tool":null,"routedKey":null},{"number":"32","word":"小满","scene":"小满摘掉围裙，坐在柜台旁清点零钱。","group":"explicit","reference":"shopkeeper","expected":"Xiaoman","pair":[{"query":"calendar","receipt":"qr_c86717e18cad48fa9775e98d","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"label":"seasonal date"},{"query":"shopkeeper","receipt":"qr_1005c0fbf3d4437296b88096","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"label":"personal name"}],"signals":[{"query":"calendar","words":[]},{"query":"shopkeeper","words":["柜台"]}],"picks":["calendar",null],"first":"calendar","literal":"shopkeeper","agreed":null,"proposal":null,"outcome":"order","runs":["Grain Buds","HOLD"],"answer":"HOLD","raw":["{ \"pick\": \"A\" }","{\n\n\"pick\"\n\n:\n\n\"X\"\n\n}"],"ms":[421,908],"agent":null,"tool":{"number":"32","word":"小满","scene":"小满摘掉围裙，坐在柜台旁清点零钱。","group":"explicit","reference":"shopkeeper","expected":"Xiaoman","options":[{"source":"小满","english":"Grain Buds","signals":["那天","明年","节气","时节","来年","每逢"],"query":"calendar"},{"source":"小满","english":"Xiaoman","signals":["柜台","叫我进来","她说","装进","招呼","招手"],"query":"shopkeeper"}],"signals":[{"key":"calendar","hits":[]},{"key":"shopkeeper","hits":["柜台"]}],"status":"candidate","receipt":"qr_d0bad088d1924849b3d6c360","query":"shopkeeper","answer":"Xiaoman","requested":[{"name":"mcp__knolo__knolo_search","query":"shopkeeper","accepted":true}],"stopped":null,"documented":true,"retrievalCorrect":true,"exact":true,"supportedCorrect":true,"candidateCorrect":true,"elapsedMs":2074},"routedKey":"shopkeeper"}],"scores":{"literal":{"correct":16,"wrong":1,"missed":7,"held":8},"first":{"correct":6,"wrong":3,"missed":17,"held":6},"agreed":{"correct":2,"wrong":2,"missed":22,"held":6},"proposal":{"correct":2,"wrong":0,"missed":22,"held":8},"routed":{"correct":15,"wrong":1,"missed":8,"held":8}},"first":{"size":16,"receipts":6,"queryCorrect":2,"exact":0,"supportedCorrect":0,"candidates":0,"correctCandidates":0,"safeHolds":0,"falseProposals":0,"proposalsOnOpen":0},"routed":{"size":17,"receipts":17,"queryCorrect":16,"exact":15,"supportedCorrect":15,"candidates":16,"correctCandidates":15,"safeHolds":0,"falseProposals":1,"proposalsOnOpen":0},"receipts":23,"pin":{"sha256":"dffefe230ab02379f453be5f92f6ee2def9c17935f7c7c86ee1c9b15b25aac3a","stateRoot":"sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5","sourceDigest":"1f62ce2dbe7fc49f17a63fa3c3652c6de85cacbe22b1c8608e97137dae3c6e7a","bytes":11801,"chunks":8}}</script>
+  <script>'use strict';
+const el = (id) => document.getElementById(id);
+const data = JSON.parse(el('data').textContent);
+const esc = (s) =>
+  String(s).replace(/[&<>"]/g, (x) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[x]);
+let en = !navigator.language.toLowerCase().startsWith('zh'),
+  at = '19',
+  filter = 'all',
+  shown = [];
+if (location.hash === '#zh') en = false;
+if (location.hash === '#en') en = true;
+const t = (zh, eng) => (en ? eng : zh);
+const title = (id, zh, eng) => (el(id).textContent = t(zh, eng));
+const kind = (r) => (r.routedKey === null ? 'review' : r.routedKey === r.reference ? 'ok' : 'err');
+const label = (key) =>
+  ({
+    calendar: '节气',
+    shopkeeper: '人名',
+    crosswalk: '交通信号灯',
+    safelight: '暗房安全灯',
+    storefront: '照相馆商号',
+    itinerary: '街道名',
+    heirloom: '家中陈列的旧相机',
+    rangefinder: '客人带来的相机',
+  })[key];
+const gloss = [
+  'Xiaoman waves by the counter and gestures for me to sit.',
+  'The red light at the zebra crossing stops the line of cars.',
+  'I am looking for Nanjie. A street or a studio?',
+  'We put back the old camera that Father left us.',
+  'The five characters on the old Nanjie Photo Studio sign are flaking away.',
+  'The glow of the safelight falls on photographic paper in the darkroom.',
+  'Who took the old camera?',
+  'Every Grain Buds, Grandpa photographed the pomegranate tree by the door.',
+  'The driver said the bookshop would come into view once we turned onto South Street.',
+  'That old camera in your hand is the one I brought.',
+  'I still remember Xiaoman. A date or a person?',
+  'The students waited for the red light to change before crossing to the school gate.',
+  'The bus headed north along South Street.',
+  'Xiaoman handed Mother the keys, put on a schoolbag and ran off.',
+  'I glanced at the old camera on the wall.',
+  'The red light came on again.',
+  'The safelight shone through a fine mist above the developing tray.',
+  'Nanjie is busy today. A shop or the street?',
+  'Next year, it’s Xiaoman’s turn to cover my night shift.',
+  'The old camera on the wall belonged to Grandpa.',
+  'It happened to be Grain Buds. The rice had only just put out ears.',
+  'I put a new strap on his old camera.',
+  'On the new receipts the studio’s name has changed from Nanjie to Rain Lane.',
+  'The children waited for the red light to go off before crossing the road.',
+  'The postcard had just two characters on it, 小满.',
+  'We met under the stone bridge at the end of South Street.',
+  'I handed my old camera to the technician as soon as I came in.',
+  'I can still see that red light.',
+  'Only the two characters 南街 remain on the shop sign at the intersection. The owner plans to fix it tomorrow.',
+  'That old camera in the window was left by Father.',
+  'Under the safelight, the technician lifted a negative from the chemicals.',
+  'Xiaoman took off the apron and sat by the counter counting change.',
+];
+const hold = () => t('交给译者', 'Review');
+const display = (x) => (x === 'HOLD' ? hold() : x === 'INVALID' ? t('无有效答案', 'Unusable') : x);
+const pairName = (r, k) => (k === null ? hold() : r.pair.find((c) => c.query === k).english);
+const line = (tag, x) => '<div class="line"><span>' + esc(tag) + '</span><b>' + esc(x) + '</b></div>';
+function details(r) {
+  const z = r.tool;
+  if (!z)
+    return r.literal === null && r.signals.every((x) => !x.words.length)
+      ? t(
+          '句中没有出现两张卡列举的线索。程序没有调用模型查词，译者仍可结合画面判断。',
+          'Neither card has a literal clue here. The routing step skips the model. A human can still interpret the scene.',
+        )
+      : t(
+          '两张卡都有线索。程序没有指定查询，留给译者判断。',
+          'Both cards have clues. The router withheld the query and left the choice open.',
+        );
+  if (r.number === '19')
+    return t(
+      '“明年”触发了节气卡。值夜班的是人。模型准确抄出了节气卡上的英文，检索凭据也有效，但这句台词选错了词义。',
+      '“Next year” triggers the seasonal card. A person covers the shift. The receipt verifies the lookup and the model copies it exactly. The selected meaning is still wrong.',
+    );
+  if (r.number === '21')
+    return t(
+      '检索到了节气卡，但模型在译名外多加了括号和引号。严格按原样比对，这一句必须退回。',
+      'The lookup returned the seasonal card. The answer includes extra braces and quotation marks, so exact matching withholds it.',
+    );
+  return t(
+    '一张卡有字面线索。程序指定查询，模型通过工具读取该卡并抄出译名。译者仍需判断句意。',
+    'One card has a literal clue. The router chose its query and the model read and copied the entry through the tool. The editor still checks the meaning.',
+  );
+}
+function expandAgent(a) {
+  if (!a) return t('本组未运行。', 'Not run for this cue.');
+  const calls = a.requested.map(
+    (q) => (q.query || q.name) + ' · ' + (q.accepted ? t('获准', 'allowed') : t('拒绝', 'denied')),
+  );
+  return (
+    '<p>' +
+    esc(calls.join('　→　') || t('没有查询请求', 'No request')) +
+    '</p><code>' +
+    esc(a.receipt || t('无已完成检索记录', 'No completed lookup')) +
+    '</code><p>' +
+    t('最终文本　', 'Final text　') +
+    '<code>' +
+    esc(a.answer ?? '∅') +
+    '</code></p>'
+  );
+}
+function show() {
+  const r = shown.find((x) => x.number === at);
+  if (!r) return;
+  const k = kind(r),
+    flag = k === 'ok' ? t('与参考一致', 'Match') : k === 'err' ? t('词义错误', 'Wrong sense') : hold();
+  const q = r.scene.indexOf(r.word);
+  el('cueid').textContent = t('场景 ', 'Cue ') + r.number + '　/　' + r.word;
+  const cards = r.pair
+    .map((c, i) => {
+      const signals = c.signals
+        .map(
+          (s) =>
+            '<span class="tag ' +
+            (r.signals[i].words.includes(s) ? 'hit' : '') +
+            '">' +
+            esc(s) +
+            '</span>',
+        )
+        .join('');
+      return (
+        '<div class="card ' +
+        (c.query === r.literal ? 'active' : '') +
+        '"><h3>' +
+        esc(c.english) +
+        '</h3><small>' +
+        esc(t(label(c.query), c.label)) +
+        '</small><div>' +
+        signals +
+        '</div></div>'
+      );
+    })
+    .join('');
+  const filters = {
+    order: t('顺序影响答案', 'Order changed answer'),
+    agreed: t('同意', 'Agree'),
+    abstain: t('都选不确定', 'Both abstained'),
+    invalid: t('至少一次无有效答案', 'At least one unusable answer'),
+    candidate: t('可供复核', 'Candidate'),
+    conflict: t('线索冲突', 'Conflicting clues'),
+    'no-clue': t('无字面线索', 'No literal clue'),
+    mismatch: t('与线索不合', 'Clue mismatch'),
+  };
+  const result =
+    '<div class="choice ' +
+    (k === 'ok' ? 'right' : k === 'err' ? 'wrong' : '') +
+    '"><div><small>' +
+    t('指定查词后的建议', 'Routed proposal') +
+    '</small><b class="' +
+    (k === 'err' ? 'bad' : '') +
+    '">' +
+    esc(pairName(r, r.routedKey)) +
+    '</b></div><div><small>' +
+    t('预设参考译名', 'Reference') +
+    '</small><b>' +
+    esc(display(r.expected)) +
+    '</b></div><span class="chip ' +
+    (k === 'err' ? 'bad' : '') +
+    '">' +
+    flag +
+    '</span></div>';
+  const refs = r.pair
+    .map((c) => '<p>' + esc(c.english + ' · ' + c.query) + '</p><code>' + esc(c.receipt) + '</code>')
+    .join('');
+  el('case').innerHTML =
+    '<h2 class="quote" lang="zh-CN">' +
+    esc(r.scene.slice(0, q)) +
+    '<mark>' +
+    esc(r.word) +
+    '</mark>' +
+    esc(r.scene.slice(q + r.word.length)) +
+    '</h2><p class="gloss" lang="en">' +
+    esc(gloss[Number(r.number) - 1]) +
+    '</p>' +
+    result +
+    '<p class="hint">' +
+    details(r) +
+    '</p><div class="pair">' +
+    cards +
+    '</div><div class="info">' +
+    line(
+      t('指定的查询词', 'Routed query'),
+      r.literal || t('条件不满足，未调用', 'Skipped before model call'),
+    ) +
+    line(t('模型实际返回', 'Tool path answer'), r.tool ? (r.tool.answer ?? '∅') : '—') +
+    line(t('两张卡正序 / 倒序', 'Two cards, A/B · B/A'), r.runs.map(display).join('　/　')) +
+    line(t('双向再核对线索', 'Agreement + clue'), display(r.answer) + ' · ' + filters[r.outcome]) +
+    '</div><details id="proof"><summary>' +
+    t('查看检索凭据和原始回答', 'Inspect receipts and raw answers') +
+    '</summary><strong>' +
+    t('指定一张卡查词', 'Routed tool call') +
+    '</strong>' +
+    expandAgent(r.tool) +
+    '<strong>' +
+    t('让模型自己选工具参数（仅前 16 句）', 'Free selection of query (first 16 only)') +
+    '</strong>' +
+    expandAgent(r.agent) +
+    '<strong>' +
+    t('两张已核验的卡，正序及倒序', 'Verified cards in both orders') +
+    '</strong>' +
+    refs +
+    '<p>' +
+    t('两次回答，以 JSON 字符串显示', 'Responses as JSON strings') +
+    '</p><code>' +
+    esc(JSON.stringify(r.raw)) +
+    '</code><p>' +
+    t(
+      '空字符串表示本次输出达到长度上限。两次调用共享同一套词卡，未重新检索。',
+      'Empty strings here reached the generation limit. These calls reuse the two archived cards without a new search.',
+    ) +
+    '</p>' +
+    '<strong>' +
+    t('固定词库 · SHA-256', 'Pinned glossary · SHA-256') +
+    '</strong><code>' +
+    esc(data.pin.sha256) +
+    '</code></details>';
+  el('list')
+    .querySelectorAll('button')
+    .forEach((x) => x.setAttribute('aria-current', String(x.dataset.no === at)));
+  const active = el('list').querySelector('[aria-current=true]'),
+    box = el('list');
+  if (active) {
+    const a = active.getBoundingClientRect(),
+      b = box.getBoundingClientRect();
+    if (a.bottom > b.bottom || a.top < b.top) box.scrollTop += (a.top + a.bottom - b.top - b.bottom) / 2;
+    if (a.left < b.left || a.right > b.right) box.scrollLeft += (a.left + a.right - b.left - b.right) / 2;
+  }
+}
+function renderList() {
+  shown = data.rows.filter(
+    (r) =>
+      filter === 'all' || kind(r) === filter || r.word === filter || (filter === 'open' && !r.reference),
+  );
+  if (!shown.some((r) => r.number === at)) at = shown[0].number;
+  el('count').textContent = shown.length + ' / ' + data.rows.length;
+  el('list').innerHTML = shown
+    .map(
+      (r) =>
+        '<button data-no="' +
+        r.number +
+        '" title="' +
+        esc(r.scene) +
+        '"><span class="no">' +
+        r.number +
+        '</span><span>' +
+        esc(r.scene) +
+        '</span><i class="' +
+        kind(r) +
+        '"></i></button>',
+    )
+    .join('');
+  show();
+}
+function render() {
+  document.documentElement.lang = en ? 'en' : 'zh-CN';
+  title('name', '南街译注 · 实测', 'Two Readings');
+  title('print', '打印此例', 'Print case');
+  title('lang', 'English', '中文');
+  title('issue', '本地模型实验　/　32 句虚构台词', 'Local field test　/　32 fictional cues');
+  title('headline', '谁在值夜班？', 'Who covers the night shift?');
+  title(
+    'sub',
+    '一句话里只要一张词卡命中关键词，就让模型查那张卡。17 次检索都能核验，其中一次却把人名译成了节气。看第 19 句就知道为什么。',
+    'When only one card has a literal clue, the model is asked to look it up. All 17 searches verify. One still turns a person into a date. See cue 19.',
+  );
+  document.title = el('headline').textContent + ' · Two Readings';
+  const s = data.scores.routed;
+  el('stat').innerHTML = [
+    [s.correct, t('建议正确', 'Correct')],
+    [s.wrong, t('词义选错', 'Wrong')],
+    [s.missed + s.held, t('未给建议', 'Withheld')],
+  ]
+    .map(
+      ([n, k], i) =>
+        '<div><b class="' + (i === 1 ? 'bad' : '') + '">' + n + '</b><small>' + k + '</small></div>',
+    )
+    .join('');
+  title('listtitle', '全部台词', 'Cue list');
+  el('filter').setAttribute('aria-label', t('筛选台词', 'Filter cues'));
+  el('list').setAttribute('aria-label', t('选择台词', 'Select a cue'));
+  el('prev').setAttribute('aria-label', t('上一句', 'Previous cue'));
+  el('next').setAttribute('aria-label', t('下一句', 'Next cue'));
+  el('filter').innerHTML = [
+    ['all', t('全部结果', 'All outcomes')],
+    ['err', t('建议错误', 'Wrong')],
+    ['review', t('未给建议', 'Withheld')],
+    ['ok', t('建议正确', 'Correct')],
+    ['open', t('参考不确定', 'Ambiguous')],
+    ...[...new Set(data.rows.map((r) => r.word))].map((x) => [x, x]),
+  ]
+    .map(([k, v]) => '<option value="' + k + '">' + v + '</option>')
+    .join('');
+  el('filter').value = filter;
+  title('scorecap', '方法对照　/　同一批 32 句', 'Comparison　/　Same 32 cues');
+  title('scoretitle', '如果把最后决定交给不同方法', 'What changes with the decision rule?');
+  const labels = {
+    literal: t('只按关键词', 'Literal clues alone'),
+    first: t('两张卡 · 只看正序', 'Two cards · first order'),
+    agreed: t('正序和倒序一致才建议', 'Two cards · require agreement'),
+    proposal: t('两次一致且有唯一线索', 'Agreement + unique clue'),
+    routed: t('唯一线索指定查词，再核对原文', 'Route on clue + exact tool answer'),
+  };
+  const heads = t(
+    ['方法', '建议正确', '建议错误', '漏掉明确答案', '正确保留疑问'],
+    ['Method', 'Right', 'Wrong', 'Missed', 'Correct hold'],
+  );
+  el('score').innerHTML =
+    '<table><thead><tr>' +
+    heads.map((x) => '<th scope="col">' + x + '</th>').join('') +
+    '</tr></thead><tbody>' +
+    Object.entries(labels)
+      .map(([k, v]) => {
+        const score = data.scores[k];
+        return (
+          '<tr><td>' +
+          v +
+          '</td>' +
+          ['correct', 'wrong', 'missed', 'held']
+            .map(
+              (x) => '<td class="' + (x === 'wrong' && score[x] ? 'bad' : '') + '">' + score[x] + '</td>',
+            )
+            .join('') +
+          '</tr>'
+        );
+      })
+      .join('') +
+    '</tbody></table>';
+  el('method').innerHTML = [
+    t(
+      '24 句有明确参考译法，另 8 句信息不足。每行四类互斥，合计 32 句。最后一行有 15 句在调用模型前就被分流，另 1 句返回的格式不符。以上均未自动改动字幕。',
+      '24 cues have a specified reading and 8 are open. Each row sums to 32. In the last row the router skips 15 cues before inference. One more fails exact copying. No method automatically changes subtitles.',
+    ),
+    t(
+      '第一轮只用前 16 句，让模型自选查询参数。13 句请求了第二次调用，触发停止。完成的 6 次检索都有凭据，最终没有一句同时满足参考答案和证据要求。随后增加 16 句，先比对两张现有词卡，再试指定查词。',
+      'In the initial 16-cue agent run, 13 cases requested a second call and were stopped. Six completed lookups had receipts. No answer passed both reference and evidence checks. We then added 16 cues, compared two existing cards and tried routed lookup.',
+    ),
+    t(
+      '两张卡交换顺序各问一次，共 64 次回答，其中 6 次达到长度上限。只在双方都选中同一词义时给出双向建议。第 16 和 28 句两次都选错，线索检查拦下了这两项。',
+      'The paired trial used 64 completions, including six length stops. Agreement requires the same sense in both orders. For cues 16 and 28 both orders chose the same wrong sense. Requiring a literal clue caught both.',
+    ),
+    t(
+      '本页显示已保存的运行记录。验证程序检查过 23 份新检索凭据和 8 张原词卡。凭据覆盖检索，不保证台词理解正确。试验按整句匹配，和校对台按分句提示的规则不同。结果只描述这些虚构样本。',
+      'This offline report reads stored results. The verifier checked 23 new search receipts and eight original cards. A search receipt covers retrieval. Semantic accuracy requires a separate check. This experiment uses a whole cue, while the editor checks clauses. These results describe only this synthetic set.',
+    ),
+  ]
+    .map((x) => '<p>' + x + '</p>')
+    .join('');
+  renderList();
+}
+el('filter').onchange = (e) => {
+  filter = e.target.value;
+  renderList();
+};
+el('list').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (b) {
+    at = b.dataset.no;
+    show();
+  }
+};
+function move(delta) {
+  at = shown[(shown.findIndex((r) => r.number === at) + delta + shown.length) % shown.length].number;
+  show();
+}
+el('prev').onclick = () => move(-1);
+el('next').onclick = () => move(1);
+el('lang').onclick = () => {
+  en = !en;
+  render();
+};
+el('print').onclick = () => window.print();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "number": "21",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 小满\nScene: 那天正赶上小满，水稻才刚抽穗。\nCall mcp__knolo__knolo_search with {\"query\":\"calendar\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "calendar"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-2beb4def12b2317d19f9be4c8cec9226fbeecd2ab4090dbad3fc1c3816a2ba39",
+    "kind": "chunk",
+    "excerpt": "source: source/solar-term/SKILL.md\nlocator: lines 1-13\n\n# Calendar date\n\nLookup: calendar\nSource: 小满\nEnglish: Grain Buds\nSignals: 那天|明年|节气|时节|来年|每逢\n\nUse the calendar name for a date or yearly recurrence. Preserve the echo between the opening rain and the wish to return next year.\n\n开头和结尾都指节气。英文片名表沿用 Grain Buds，保留首尾呼应。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 558,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-416c38cd5062f365be914db59d64c86c2e33c3326b4b926eca40f90092c50c8f",
+    "resultRoot": "sha256-0c5126bc5dc343c5150b223553559db520262553f087fbece68b29f61cd1affb",
+    "receiptId": "qr_e53e3d71bd1f4690a1556ad6",
+    "match": "all"
+  },
+  "answer": "{\"Grain Buds\"}",
+  "stop": null,
+  "elapsedMs": 2021
+}

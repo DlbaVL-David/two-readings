@@ -1,0 +1,32 @@
+{
+  "number": "10",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 旧相机\nScene: 你手里这台旧相机，是我带来的。\nCall mcp__knolo__knolo_search with {\"query\":\"rangefinder\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "rangefinder"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-7431689a7590ba414df3474f2fff7c9eae9239a47fde8f5ab2efc48cbe64153c",
+    "kind": "chunk",
+    "excerpt": "source: source/visitor-camera/SKILL.md\nlocator: lines 1-13\n\n# The visitor's camera\n\nLookup: rangefinder\nSource: 旧相机\nEnglish: rangefinder\nSignals: 自己的|我带来的|我随身|递给师傅\n\nProduction identifies the camera the narrator hands over as a rangefinder. Apply this detail only to the visitor's prop in this story. Age alone does not identify a mechanism.\n\n来客递给师傅的道具已指定为旁轴相机。不得根据年份推断其他相机的型号。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 640,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-f14b275d2aae45c9a46afc30ba94639857ece629f8be967e99414530fbc7c302",
+    "resultRoot": "sha256-470f745b825135967c40f9bb80dfbe984e7720fa82ae6269bef0f7060e965ad5",
+    "receiptId": "qr_f483bbe43d544fc69809bbb5",
+    "match": "all"
+  },
+  "answer": "rangefinder",
+  "stop": null,
+  "elapsedMs": 2068
+}

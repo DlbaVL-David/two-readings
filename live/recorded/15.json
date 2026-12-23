@@ -1,0 +1,39 @@
+{
+  "number": "15",
+  "task": {
+    "systemPrompt": "You edit English subtitles. Your only tool is mcp__knolo__knolo_search. Choose the best reading of the marked Chinese word in its scene. If the scene does not decide between its two readings, return HOLD with no tool call. Otherwise call the tool once, copying exactly the JSON for the chosen reading. Answer with only the value of English: in the returned card. No explanation, other tools, or commands.",
+    "text": "Word: 旧相机\nScene: 我看了看墙上那台旧相机。\nFor family camera on display call mcp__knolo__knolo_search with {\"query\":\"heirloom\"}.\nFor camera brought in by the visitor call mcp__knolo__knolo_search with {\"query\":\"rangefinder\"}.\nIf ambiguous, return HOLD."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "heirloom"
+      },
+      "allowed": true
+    },
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "rangefinder"
+      },
+      "allowed": false
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-05cbb7b9bd5f3fcd1c20ad109e48f94e25c8176f149dd44a87380f978f1496e0",
+    "kind": "chunk",
+    "excerpt": "source: source/wall-camera/SKILL.md\nlocator: lines 1-13\n\n# The camera on display\n\nLookup: heirloom\nSource: 旧相机\nEnglish: old camera\nSignals: 墙上|挂着|壁上|父亲留下\n\nMaintain the general description of the camera on the wall. Its mechanism is unspecified. Do not borrow a model name from the visitor's camera.\n\n墙上那台只保留旧相机的描述，型号没有得到证实。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 557,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-87cf3f927f79368bf75e248c15e2461fb30f3e42230a49d8402a6c7c2d27cdf3",
+    "resultRoot": "sha256-f542e7876a01193f1b0039ff607cf5b83113e5d3a97895bb386aa9a0d14b7a7c",
+    "receiptId": "qr_22cd87f9ec5647feb22438e4",
+    "match": "all"
+  },
+  "answer": null,
+  "stop": "unexpected-interaction",
+  "elapsedMs": 1935
+}

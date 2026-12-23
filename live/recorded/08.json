@@ -1,0 +1,12 @@
+{
+  "number": "08",
+  "task": {
+    "systemPrompt": "You edit English subtitles. Your only tool is mcp__knolo__knolo_search. Choose the best reading of the marked Chinese word in its scene. If the scene does not decide between its two readings, return HOLD with no tool call. Otherwise call the tool once, copying exactly the JSON for the chosen reading. Answer with only the value of English: in the returned card. No explanation, other tools, or commands.",
+    "text": "Word: 小满\nScene: 每逢小满，爷爷便给门前的石榴树拍一张照。\nFor personal name call mcp__knolo__knolo_search with {\"query\":\"shopkeeper\"}.\nFor seasonal date call mcp__knolo__knolo_search with {\"query\":\"calendar\"}.\nIf ambiguous, return HOLD."
+  },
+  "requests": [],
+  "hit": null,
+  "answer": null,
+  "stop": null,
+  "elapsedMs": 1072
+}

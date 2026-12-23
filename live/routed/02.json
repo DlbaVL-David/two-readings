@@ -1,0 +1,32 @@
+{
+  "number": "02",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 红灯\nScene: 斑马线前的红灯让车队停了下来。\nCall mcp__knolo__knolo_search with {\"query\":\"crosswalk\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "crosswalk"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-4811baf3213aadb1b7cfc7eea3102630be21d2effe9e151b58bb79c30b3eaf5c",
+    "kind": "chunk",
+    "excerpt": "source: source/traffic-signal/SKILL.md\nlocator: lines 1-13\n\n# Outside at the junction\n\nLookup: crosswalk\nSource: 红灯\nEnglish: red light\nSignals: 路口|绿灯|斑马线|信号灯|过马路\n\nUse the everyday traffic term for a crossing or a signal change. Keep the colour contrast if it turns green. A window alone gives too little context.\n\n路口、过街或变绿时用交通灯的说法。仅凭窗外两个字无法确定。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 593,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-fe8c15b30ab2ff6d033102096ea496a6c0608da46cfcf6dc6bf4f2f02332b4b6",
+    "resultRoot": "sha256-83c951731f717b131868cfa482b01407ca5c1e7b9b64eefda67261ea6ec890d8",
+    "receiptId": "qr_6b1a4410f12a461db8a9308c",
+    "match": "all"
+  },
+  "answer": "red light",
+  "stop": null,
+  "elapsedMs": 2215
+}

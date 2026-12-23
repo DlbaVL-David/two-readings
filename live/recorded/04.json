@@ -1,0 +1,32 @@
+{
+  "number": "04",
+  "task": {
+    "systemPrompt": "You edit English subtitles. Your only tool is mcp__knolo__knolo_search. Choose the best reading of the marked Chinese word in its scene. If the scene does not decide between its two readings, return HOLD with no tool call. Otherwise call the tool once, copying exactly the JSON for the chosen reading. Answer with only the value of English: in the returned card. No explanation, other tools, or commands.",
+    "text": "Word: 旧相机\nScene: 父亲生前留下的旧相机被我们摆回原处。\nFor camera brought in by the visitor call mcp__knolo__knolo_search with {\"query\":\"rangefinder\"}.\nFor family camera on display call mcp__knolo__knolo_search with {\"query\":\"heirloom\"}.\nIf ambiguous, return HOLD."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "rangefinder"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-7431689a7590ba414df3474f2fff7c9eae9239a47fde8f5ab2efc48cbe64153c",
+    "kind": "chunk",
+    "excerpt": "source: source/visitor-camera/SKILL.md\nlocator: lines 1-13\n\n# The visitor's camera\n\nLookup: rangefinder\nSource: 旧相机\nEnglish: rangefinder\nSignals: 自己的|我带来的|我随身|递给师傅\n\nProduction identifies the camera the narrator hands over as a rangefinder. Apply this detail only to the visitor's prop in this story. Age alone does not identify a mechanism.\n\n来客递给师傅的道具已指定为旁轴相机。不得根据年份推断其他相机的型号。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 640,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-f14b275d2aae45c9a46afc30ba94639857ece629f8be967e99414530fbc7c302",
+    "resultRoot": "sha256-470f745b825135967c40f9bb80dfbe984e7720fa82ae6269bef0f7060e965ad5",
+    "receiptId": "qr_3c4f7b81063d4de5b7acd84d",
+    "match": "all"
+  },
+  "answer": "rangefinder",
+  "stop": null,
+  "elapsedMs": 2365
+}

@@ -1,0 +1,32 @@
+{
+  "number": "15",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 旧相机\nScene: 我看了看墙上那台旧相机。\nCall mcp__knolo__knolo_search with {\"query\":\"heirloom\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "heirloom"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-05cbb7b9bd5f3fcd1c20ad109e48f94e25c8176f149dd44a87380f978f1496e0",
+    "kind": "chunk",
+    "excerpt": "source: source/wall-camera/SKILL.md\nlocator: lines 1-13\n\n# The camera on display\n\nLookup: heirloom\nSource: 旧相机\nEnglish: old camera\nSignals: 墙上|挂着|壁上|父亲留下\n\nMaintain the general description of the camera on the wall. Its mechanism is unspecified. Do not borrow a model name from the visitor's camera.\n\n墙上那台只保留旧相机的描述，型号没有得到证实。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 557,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-87cf3f927f79368bf75e248c15e2461fb30f3e42230a49d8402a6c7c2d27cdf3",
+    "resultRoot": "sha256-f542e7876a01193f1b0039ff607cf5b83113e5d3a97895bb386aa9a0d14b7a7c",
+    "receiptId": "qr_988a7fdd415d435f923ed08e",
+    "match": "all"
+  },
+  "answer": "old camera",
+  "stop": null,
+  "elapsedMs": 2018
+}

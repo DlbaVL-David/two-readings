@@ -1,0 +1,32 @@
+{
+  "number": "01",
+  "task": {
+    "systemPrompt": "You are a glossary reader. Use only mcp__knolo__knolo_search exactly once. Copy the supplied JSON without changes. Respond with the value of the English field in the hit. Never add explanations or punctuation.",
+    "text": "Term: 小满\nScene: 小满在柜台边招手示意我坐下。\nCall mcp__knolo__knolo_search with {\"query\":\"shopkeeper\"}.\nCopy only the value after English: from the returned card."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "shopkeeper"
+      },
+      "allowed": true
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-ee19db8665d06248f259d7094f4d2fc949ffc404d76458b9b040f50bd75a8e74",
+    "kind": "chunk",
+    "excerpt": "source: source/given-name/SKILL.md\nlocator: lines 1-13\n\n# A person's name\n\nLookup: shopkeeper\nSource: 小满\nEnglish: Xiaoman\nSignals: 柜台|叫我进来|她说|装进|招呼|招手\n\nUse romanization when the character performs an action. This English spelling leaves the Chinese name correction unresolved. Ask production before changing 小 to 晓 in another shot.\n\n人名用拼音。拼音相同不能证明是同一个人，装袋镜头的中文用字仍要向制片方核实。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 645,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-72e4f61b95d4465fb33d79165cb00bcf481a08b5a9429d33394ea9ebf1fb43a3",
+    "resultRoot": "sha256-959fd698f0a26a3fa1ceac8fab83d7aeaa87f3125fee0eec3564a5141aacd8a3",
+    "receiptId": "qr_3c0694d7feeb44ce8d22e7c3",
+    "match": "all"
+  },
+  "answer": "Xiaoman",
+  "stop": null,
+  "elapsedMs": 21356
+}

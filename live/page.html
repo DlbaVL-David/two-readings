@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>谁在值夜班？ · Two Readings</title>
+  <style>/*style*/</style>
+</head>
+<body>
+  <header><div class="inner mast">
+    <div class="mark"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M1 2q10-1 15 3v22Q9 23 1 24zM33 2q-10-1-15 3v22q7-4 15-3Z"/><path fill="none" d="M5 9h7m-7 5h7M22 9h7m-7 5h7" stroke="#f6f4ee" stroke-width="1.5"/></svg><b id="name"></b></div>
+    <div class="tools"><button id="print"></button><button id="lang"></button></div>
+  </div></header>
+  <main class="inner">
+    <section class="intro">
+      <div><div id="issue" class="cap"></div><h1 id="headline"></h1><p id="sub"></p></div>
+      <div id="stat"></div>
+    </section>
+    <div class="lab">
+      <aside>
+        <div class="bar"><b id="listtitle"></b><span id="count"></span></div>
+        <select id="filter"></select>
+        <div id="list"></div>
+      </aside>
+      <article>
+        <nav>
+          <span class="cap" id="cueid"></span>
+          <div class="tools"><button id="prev">←</button><button id="next">→</button></div>
+        </nav>
+        <div id="case" aria-live="polite"></div>
+      </article>
+    </div>
+    <section class="bottom">
+      <div class="cap" id="scorecap"></div>
+      <h2 id="scoretitle"></h2>
+      <div id="score"></div>
+      <div id="method"></div>
+    </section>
+    <footer><span>Two Readings　/　南街译注</span><span>KNOLO　·　SPARK X2.6 1.7B　·　2026.12</span></footer>
+  </main>
+  <script id="data" type="application/json">/*report*/</script>
+  <script>/*app*/</script>
+</body>
+</html>

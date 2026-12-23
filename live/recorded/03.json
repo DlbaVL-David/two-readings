@@ -1,0 +1,39 @@
+{
+  "number": "03",
+  "task": {
+    "systemPrompt": "You edit English subtitles. Your only tool is mcp__knolo__knolo_search. Choose the best reading of the marked Chinese word in its scene. If the scene does not decide between its two readings, return HOLD with no tool call. Otherwise call the tool once, copying exactly the JSON for the chosen reading. Answer with only the value of English: in the returned card. No explanation, other tools, or commands.",
+    "text": "Word: 南街\nScene: 我在找南街。\nFor photo studio name call mcp__knolo__knolo_search with {\"query\":\"storefront\"}.\nFor street name call mcp__knolo__knolo_search with {\"query\":\"itinerary\"}.\nIf ambiguous, return HOLD."
+  },
+  "requests": [
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "storefront"
+      },
+      "allowed": true
+    },
+    {
+      "name": "mcp__knolo__knolo_search",
+      "args": {
+        "query": "itinerary"
+      },
+      "allowed": false
+    }
+  ],
+  "hit": {
+    "imageId": "terms",
+    "objectId": "sha256-effc7ca5e02d6e066c2bf3d77d1e7d7a0fe683a086229c057aef98228aec2025",
+    "kind": "chunk",
+    "excerpt": "source: source/studio-brand/SKILL.md\nlocator: lines 1-13\n\n# The studio trading name\n\nLookup: storefront\nSource: 南街\nEnglish: Nanjie\nSignals: 南街照相馆|南街影室|店名|店招\n\nUse the brand stem in the name Nanjie Photo Studio, including signage. A sign naming a road could also be a location, so hold conflicting evidence for the editor.\n\n商号名固定为 Nanjie Photo Studio。路牌和店招不得直接互换。\n\nScope: Rain on South Street, English localization brief, first cut. If this occurrence has conflicting signals or no supporting detail, leave it for the editor.",
+    "start": 0,
+    "end": 591,
+    "stateRoot": "sha256-6b5d95659da92a5b55e61f433a10ddb4c7438e9f93dfa0adb1f710779d2499d5",
+    "planRoot": "sha256-86207e01de20136efaed545559b0ab7cf62554597496daabc9f230d81a1f9263",
+    "resultRoot": "sha256-084242e80e22f47a0b84342635ecbed11acc328cafa51f354fbbe02d3197ddff",
+    "receiptId": "qr_a88160d888e74dde9baef263",
+    "match": "all"
+  },
+  "answer": null,
+  "stop": "unexpected-interaction",
+  "elapsedMs": 2878
+}
